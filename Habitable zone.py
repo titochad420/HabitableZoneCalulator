@@ -30,8 +30,21 @@ def func_HabitableZone():
         InnerBandTory = (math.sqrt(Luminosity/1.10))
         Earthesque = (math.sqrt(Luminosity/1.00))
         OuterPoint = (math.sqrt(Luminosity/0.53))
-        
+
     except ValueError:
         messagebox.showerror("Error", "Invalid luminosity value")
+
+
+result_lib_band_inner = tk.Label(root, text="")
+result_lib_band_inner.grid(row=5, column=0, padx=10, pady=10)
+
+result_tory_band_inner = tk.Label(root, text="")
+result_tory_band_inner.grid(row=6, column=0, padx=10, pady=10)
+
+result_earthesque = tk.Label(root, text="")
+result_earthesque.grid(row=7, column=0, padx=10, pady=10)
+
+result_outer = tk.Label(root, text="")
+result_outer.grid(row=7, column=0, padx=10, pady=10)
 
 root.mainloop() 
