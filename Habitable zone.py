@@ -31,6 +31,11 @@ def func_HabitableZone():
         Earthesque = (math.sqrt(Luminosity/1.00))
         OuterPoint = (math.sqrt(Luminosity/0.53))
 
+        result_lib_band_inner.config(text=f"Calculated inner ideal habitable zone limit: {InnerBandLib:.3f}")
+        result_tory_band_inner.config(text=f"Calculated inner conservative  habitable zone limit: {InnerBandTory:.3f}")
+        result_earthesque.config(text=f"Calculated point for a planet exactly like earth/kerbin: {Earthesque:.3f}")
+        result_outer.config(text=f"Calculated outer limit for the habitable zone: {OuterPoint:.3f}")
+
     except ValueError:
         messagebox.showerror("Error", "Invalid luminosity value")
 
