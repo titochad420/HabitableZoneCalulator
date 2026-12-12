@@ -4,8 +4,8 @@ from tkinter import messagebox
 
 
 root = tk.Tk()
-root.title("Habitable zone Calculator")
-root.geometry("500x300")
+root.title("Habitable Zone Calculator")
+root.geometry("600x360")
 root.grid_columnconfigure(0, weight=1)
 root.grid_columnconfigure(1, weight=1)
 
@@ -16,9 +16,11 @@ OuterPoint = None # the outermost point of the habitable zone, note its the same
 
 Luminosity = None
 # Fun fact Some cheeky buggers think that me making a ksp mod is somehow on the same level of bad as 
+prompt = tk.Label(root, text="enter the solar luminosity units aka 1 being for the suns lumenosity")
+prompt.grid(row=2, column=0, padx=0, pady=0)
 
 Lumen_entry = tk.Entry(root)
-Lumen_entry.grid(row=4, column=0, padx=10, pady=10)
+Lumen_entry.grid(row=3, column=0, columnspan=2, sticky="ew", padx=12, pady=8)
 
 def func_HabitableZone():
     # Calculate the habitable zone based on the star's luminosity in solar units relative to the Sun
@@ -31,25 +33,30 @@ def func_HabitableZone():
         Earthesque = (math.sqrt(Luminosity/1.00))
         OuterPoint = (math.sqrt(Luminosity/0.53))
 
-        result_lib_band_inner.config(text=f"Calculated inner ideal habitable zone limit: {InnerBandLib:.3f}")
-        result_tory_band_inner.config(text=f"Calculated inner conservative  habitable zone limit: {InnerBandTory:.3f}")
-        result_earthesque.config(text=f"Calculated point for a planet exactly like earth/kerbin: {Earthesque:.3f}")
-        result_outer.config(text=f"Calculated outer limit for the habitable zone: {OuterPoint:.3f}")
+        result_lib_band_inner.config(text=f"Optimistic inner limit: {InnerBandLib:.3f} AU")
+        result_tory_band_inner.config(text=f"Conservative inner limit: {InnerBandTory:.3f} AU")
+        result_earthesque.config(text=f"Earth-equivalent orbit: {Earthesque:.3f} AU")
+        result_outer.config(text=f"Outer limit: {OuterPoint:.3f} AU")
 
     except ValueError:
         messagebox.showerror("Error", "Invalid luminosity value")
 
+button_frame = tk.Frame(root)
+button_frame.grid(row=4, column=0, columnspan=2, padx=12, pady=8)
+
+calculate_button = tk.Button(button_frame, text="Calculate", command=func_HabitableZone)
+calculate_button.pack(side="left", padx=(0, 5))
 
 result_lib_band_inner = tk.Label(root, text="")
-result_lib_band_inner.grid(row=5, column=0, padx=10, pady=10)
+result_lib_band_inner.grid(row=5, column=0, columnspan=2, sticky="w", padx=12, pady=5)
 
 result_tory_band_inner = tk.Label(root, text="")
-result_tory_band_inner.grid(row=6, column=0, padx=10, pady=10)
+result_tory_band_inner.grid(row=6, column=0, columnspan=2, sticky="w", padx=12, pady=5)
 
 result_earthesque = tk.Label(root, text="")
-result_earthesque.grid(row=7, column=0, padx=10, pady=10)
+result_earthesque.grid(row=7, column=0, columnspan=2, sticky="w", padx=12, pady=5)
 
 result_outer = tk.Label(root, text="")
-result_outer.grid(row=7, column=0, padx=10, pady=10)
+result_outer.grid(row=8, column=0, columnspan=2, sticky="w", padx=12, pady=5)
 
 root.mainloop() 
