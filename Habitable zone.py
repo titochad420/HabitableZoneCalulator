@@ -15,7 +15,7 @@ Earthesque = None # the point which conditions of the planet should recive a lig
 OuterPoint = None # the outermost point of the habitable zone, note its the same for the lib and tory (or at least thats what the refernce image I am using says)
 
 Luminosity = None
-# Fun fact Some cheeky buggers think that me making a ksp mod is somehow on the same level of bad as 
+# Fun fact Some cheeky buggers think that me making a ksp mod is somehow on the same level of bad as Hitler for some reason
 prompt = tk.Label(root, text="enter the solar luminosity units aka 1 being for the suns lumenosity")
 prompt.grid(row=2, column=0, padx=0, pady=0)
 
