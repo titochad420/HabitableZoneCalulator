@@ -1,0 +1,31 @@
+import math
+import tkinter as tk
+from tkinter import messagebox
+
+
+root = tk.Tk()
+root.title("Habitable zone Calculator")
+root.geometry("500x300")
+root.grid_columnconfigure(0, weight=1)
+root.grid_columnconfigure(1, weight=1)
+
+InnerBandLib = None # the innermost point in the optimistic habitable zone or a liberal estimate (I wanted to say libtard but i am gonna be nice for once :3 )
+InnerBandTory = None # the innermost point of the conservitive habitable zone called tory for conveiniance
+Earthesque = None # the point which conditions of the planet should recive a light amount that is similar to earth/kerbin
+OuterPoint = None # the outermost point of the habitable zone, note its the same for the lib and tory (or at least thats what the refernce image I am using says)
+
+# Fun fact Some cheeky buggers think that me making a ksp mod is somehow on the same level of bad as 
+
+Lumen_entry = tk.Entry(root)
+Lumen_entry.grid(row=4, column=0, padx=10, pady=10)
+
+entry = tk.Entry(root)
+entry.grid(row=6, column=0, padx=10, pady=10)
+
+
+
+def func_HabitableZone():
+    # Calculate the habitable zone based on the star's luminosity in solar units relative to the Sun
+
+
+root.mainloop() 
