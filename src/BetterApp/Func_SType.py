@@ -25,10 +25,17 @@ def Func_STypeHabClosestapproachSep():
         else:
             Config.Overlap = 0
         return Config.Overlap
-    
          
     except ValueError:
         print("Invalid separation value for S-type closest approach calculation")
 
-
+    try:
+        if Config.Overlap > 0:
+            print(f"Overlap detected: {Config.Overlap}")
+        elif Config.Overlap > abs(Config.STypea_OuterPoint - Config.STypea_InnerBandLib):
+            print(f"Overlap prohibits stable habitable zone")
+        else:
+            pass
+    except AttributeError:
+        pass
         
