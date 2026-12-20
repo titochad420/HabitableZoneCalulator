@@ -8,5 +8,25 @@ Earthesque = None # the point which conditions of the planet should recive a lig
 OuterPoint = None # the outermost point of the habitable zone, note its the same for the lib and tory (or at least thats what the refernce image I am using says)
 mass1 = None # mass of the first object
 mass2 = None # mass of the second object
+seperation = None # separation between the two objects in larger star radii
+cache = None # cache for storing intermediate calculations
+
+# Habitable zone points for star 1 and star 2 used used in calculations for s-type binary systems
+STypea_InnerBandLib = None 
+STypea_InnerBandTory = None 
+STypea_Earthesque = None 
+STypea_OuterPoint = None 
+
+STypeb_InnerBandLib = None
+STypeb_InnerBandTory = None 
+STypeb_Earthesque = None 
+STypeb_OuterPoint = None 
+
+
+
+
+
+
+
 
 Config_Var = []
