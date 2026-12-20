@@ -3,18 +3,34 @@ import math
 
 def Func_STypeHabSeperate():
     try:
-        Config.STypea_InnerBandLib = (math.sqrt(Config.Lm1/1.50))
-        Config.STypea_InnerBandTory = (math.sqrt(Config.Lm1/1.10))
-        Config.STypea_Earthesque = (math.sqrt(Config.Lm1/1.00))
-        Config.STypea_OuterPoint = (math.sqrt(Config.Lm1/0.53))
-        
-        Config.STypeb_InnerBandLib = (math.sqrt(Config.Lm2/1.50))
-        Config.STypeb_InnerBandTory = (math.sqrt(Config.Lm2/1.10))
-        Config.STypeb_Earthesque = (math.sqrt(Config.Lm2/1.00))
-        Config.STypeb_OuterPoint = (math.sqrt(Config.Lm2/0.53))
+        star_a_values = (
+            math.sqrt(Config.Lm1 / 1.50),
+            math.sqrt(Config.Lm1 / 1.10),
+            math.sqrt(Config.Lm1 / 1.00),
+            math.sqrt(Config.Lm1 / 0.53),
+        )
+        star_b_values = (
+            math.sqrt(Config.Lm2 / 1.50),
+            math.sqrt(Config.Lm2 / 1.10),
+            math.sqrt(Config.Lm2 / 1.00),
+            math.sqrt(Config.Lm2 / 0.53),
+        )
+
+        (
+            Config.STypea_InnerBandLib,
+            Config.STypea_InnerBandTory,
+            Config.STypea_Earthesque,
+            Config.STypea_OuterPoint,
+        ) = star_a_values
+        (
+            Config.STypeb_InnerBandLib,
+            Config.STypeb_InnerBandTory,
+            Config.STypeb_Earthesque,
+            Config.STypeb_OuterPoint,
+        ) = star_b_values
         # this could be optimised more but too bad! programs like these are childs play for even a toaster
 
-    except ValueError:
+    except (TypeError, ValueError):
         print("Invalid luminosity value for S-type habitable zone calculation")
 
 def Func_STypeHabClosestapproachSep():
