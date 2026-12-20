@@ -18,5 +18,3 @@ def Func_PtypeAprox():
     except Exception as e:
         print(f"An error occurred: in Func_Ptype: {e}") #note will be for dev eyes only
 
-
-Func_PtypeAprox()

@@ -2,6 +2,9 @@
 # Requires ttkbootstrap:  pip install ttkbootstrap
 import tkinter as tk
 import ttkbootstrap as ttkb
+import Config_Var as Config
+import Func_SType as FuncS
+import Func_Ptype as FuncP
 
 
 class Application:
@@ -49,6 +52,8 @@ class Application:
         self.w_credit.grid(row=7, column=0, sticky="w", padx=(16, 8), pady=(12, 16))
 
     def Func_Crunch(self):
+        
+        
         pass
 
     def on_change(self):
