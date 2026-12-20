@@ -52,9 +52,20 @@ class Application:
         self.w_credit.grid(row=7, column=0, sticky="w", padx=(16, 8), pady=(12, 16))
 
     def Func_Crunch(self):
-        
-        
-        pass
+        try:
+            Config.Lm1 = self.Luminosity_1_entry.get()
+            Config.Lm2 = self.Luminosity_2_entry.get()
+            if self.Binary_Check_var.get() and self.optionmenu1_var.get().startswith("P"):
+                FuncP.Func_PtypeAprox()
+                print(Config.Combined_Luminosity)
+            elif self.Binary_Check_var.get() and self.optionmenu1_var.get().startswith("S"):
+                Config.seperation = self.Sep_entry.get()
+                FuncS.Func_STypeHabSeperate()
+                FuncS.Func_STypeHabClosestapproachSep()
+                print(Config.seperation)
+            else:
+                pass
+
 
     def on_change(self):
         self.optionmenu1.config(state="normal" if self.Binary_Check_var.get() else "disabled")
