@@ -65,7 +65,8 @@ class Application:
                 print(Config.seperation)
             else:
                 pass
-
+        except Exception as e:
+            print(e)
 
     def on_change(self):
         self.optionmenu1.config(state="normal" if self.Binary_Check_var.get() else "disabled")
