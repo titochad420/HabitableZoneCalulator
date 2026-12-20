@@ -24,6 +24,8 @@ def Func_STypeHabClosestapproachSep():
             Config.Overlap = abs(Config.SType_Closestapproach)
         else:
             Config.Overlap = 0
+        return Config.Overlap
+    
          
     except ValueError:
         print("Invalid separation value for S-type closest approach calculation")
