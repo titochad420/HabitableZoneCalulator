@@ -27,4 +27,10 @@ def Func_STypeHabClosestapproachSep():
          
     except ValueError:
         print("Invalid separation value for S-type closest approach calculation")
-        
+
+def Func_STypeHabAdvanced():
+    def _PolyRoots01(coefficients):
+        while len(coefficients) > 1 and coefficients[0] == 0:
+            coefficients = coefficients[-1:]
+        if len(coefficients) == 1:
+            return []
