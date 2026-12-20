@@ -29,5 +29,4 @@ STypeb_OuterPoint = None
 
 
 
-
 Config_Var = []
