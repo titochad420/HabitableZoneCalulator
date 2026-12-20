@@ -12,7 +12,7 @@ def Func_Ptype():
         Config.Earthesque = math.sqrt(Config.Combined_Luminosity / 1.00)
         Config.OuterPoint = math.sqrt(Config.Combined_Luminosity / 0.53)
     except Exception as e:
-        print(f"An error occurred: {e}")
+        print(f"An error occurred: in Func_Ptype: {e}")
 
 
 Func_Ptype()
