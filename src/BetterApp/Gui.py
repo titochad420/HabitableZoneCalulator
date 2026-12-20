@@ -8,7 +8,7 @@ class Application:
     def __init__(self, root):
         self.root = root
         root.title("Habslop machine")
-        root.geometry("520x380")
+        root.geometry("720x380")
         root.columnconfigure(0, weight=1, uniform="fields")
         root.columnconfigure(1, weight=1, uniform="fields")
         root.rowconfigure(6, weight=1)
