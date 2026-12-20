@@ -16,4 +16,15 @@ def Func_STypeHabSeperate():
 
     except ValueError:
         print("Invalid luminosity value for S-type habitable zone calculation")
+
+def Func_STypeHabClosestapproachSep():
+    try:
+        Config.SType_Closestapproach = Config.seperation - (Config.STypea_OuterPoint + Config.STypeb_OuterPoint)
+        if Config.SType_Closestapproach < 0:
+            Config.Overlap = abs(Config.SType_Closestapproach)
+        else:
+            Config.Overlap = 0
+         
+    except ValueError:
+        print("Invalid separation value for S-type closest approach calculation")
         
