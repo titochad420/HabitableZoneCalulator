@@ -37,8 +37,8 @@ class Application:
         self.w_L2 = tk.Label(root, text="Lumenosity of the second star (required for binary systems)", wraplength=190)
         self.w_L2.grid(row=4, column=0, columnspan=4, sticky="w", padx=4, pady=4)
 
-        self.entry2 = tk.Entry(root, state="disabled")
-        self.entry2.grid(row=5, column=0, sticky="ew", padx=4, pady=4)
+        self.Luminosity_2_entry = tk.Entry(root, state="disabled")
+        self.Luminosity_2_entry.grid(row=5, column=0, sticky="ew", padx=4, pady=4)
 
         self.Sep_lab = tk.Label(root, text="Seperation of stars (for s-type)", wraplength=120)
         self.Sep_lab.grid(row=0, column=7, columnspan=2, sticky="w", padx=4, pady=4)
@@ -74,7 +74,7 @@ class Application:
 
     def on_change(self):
         self.optionmenu1.config(state="normal" if self.Binary_Check_var.get() else "disabled")
-        self.entry2.config(state="normal" if self.Binary_Check_var.get() else "disabled")
+        self.Luminosity_2_entry.config(state="normal" if self.Binary_Check_var.get() else "disabled")
         self.Sep_entry.config(state="normal" if self.Binary_Check_var.get() else "disabled")
         pass
 
