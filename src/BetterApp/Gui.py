@@ -55,7 +55,7 @@ class Application:
     def Func_Crunch(self):
         try:
             Config.Lm1 = float(self.Luminosity_1_entry.get())
-            Config.Lm2 = float(self.Luminosity_2_entry.get()) if self.Binary_Check_var.get() else self.Luminosity_2_entry.get()
+            Config.Lm2 = float(self.Luminosity_2_entry.get()) 
             if self.Binary_Check_var.get() and self.optionmenu1_var.get().startswith("P"):
                 FuncP.Func_PtypeAprox()
                 print(Config.Combined_Luminosity)
