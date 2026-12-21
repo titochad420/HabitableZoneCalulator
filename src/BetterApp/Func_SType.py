@@ -28,6 +28,8 @@ def Func_STypeHabSeperate():
             Config.STypeb_Earthesque,
             Config.STypeb_OuterPoint,
         ) = star_b_values
+        print(star_a_values)
+        print(star_b_values)
         # this could be optimised more but too bad! programs like these are childs play for even a toaster
 
     except (TypeError, ValueError):
