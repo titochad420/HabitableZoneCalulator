@@ -5,6 +5,7 @@ import ttkbootstrap as ttkb
 import Config_Var as Config
 import Func_SType as FuncS
 import Func_Ptype as FuncP
+import Func_soltype as FuncSol
 
 
 class Application:
@@ -53,17 +54,19 @@ class Application:
 
     def Func_Crunch(self):
         try:
-            Config.Lm1 = self.Luminosity_1_entry.get()
-            Config.Lm2 = self.Luminosity_2_entry.get()
+            Config.Lm1 = float(self.Luminosity_1_entry.get())
+            Config.Lm2 = float(self.Luminosity_2_entry.get()) if self.Binary_Check_var.get() else self.Luminosity_2_entry.get()
             if self.Binary_Check_var.get() and self.optionmenu1_var.get().startswith("P"):
                 FuncP.Func_PtypeAprox()
                 print(Config.Combined_Luminosity)
             elif self.Binary_Check_var.get() and self.optionmenu1_var.get().startswith("S"):
-                Config.seperation = self.Sep_entry.get()
+                Config.seperation = float(self.Sep_entry.get())
                 FuncS.Func_STypeHabSeperate()
                 FuncS.Func_STypeHabClosestapproachSep()
                 print(Config.seperation)
             else:
+                FuncSol.Func_soltype()
+                print(Config.Lm1)
                 pass
         except Exception as e:
             print(e)
