@@ -56,4 +56,4 @@ def Func_STypeHabClosestapproachSep():
             pass
     except AttributeError:
         pass
-        
+        #note this is an approximation real calculation would be more complex and way out of my scope
