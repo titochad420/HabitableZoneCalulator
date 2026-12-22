@@ -6,6 +6,8 @@ import Config_Var as Config
 import Func_SType as FuncS
 import Func_Ptype as FuncP
 import Func_soltype as FuncSol
+import math
+from tkinter.messagebox import showerror
 
 
 class Application:
@@ -55,27 +57,75 @@ class Application:
     def Func_Crunch(self):
         try:
             Config.Lm1 = float(self.Luminosity_1_entry.get())
-            Config.Lm2 = float(self.Luminosity_2_entry.get()) 
-            if self.Binary_Check_var.get() and self.optionmenu1_var.get().startswith("P"):
+            if not math.isfinite(Config.Lm1) or Config.Lm1 < 0:
+                raise ValueError("First star luminosity must be a non-negative finite number.")
+
+            is_binary = self.Binary_Check_var.get()
+            Config.Lm2 = float(self.Luminosity_2_entry.get()) if is_binary else None
+            if is_binary and (not math.isfinite(Config.Lm2) or Config.Lm2 < 0):
+                raise ValueError("Second star luminosity must be a non-negative finite number.")
+
+            if is_binary and self.optionmenu1_var.get().startswith("P"):
                 FuncP.Func_PtypeAprox()
                 print(Config.Combined_Luminosity)
-            elif self.Binary_Check_var.get() and self.optionmenu1_var.get().startswith("S"):
+            elif is_binary and self.optionmenu1_var.get().startswith("S"):
                 Config.seperation = float(self.Sep_entry.get())
+                if not math.isfinite(Config.seperation) or Config.seperation < 0:
+                    raise ValueError("Separation must be a non-negative finite number.")
                 FuncS.Func_STypeHabSeperate()
                 FuncS.Func_STypeHabClosestapproachSep()
                 print(Config.seperation)
             else:
                 FuncSol.Func_soltype()
                 print(Config.Lm1)
-                pass
-        except Exception as e:
-            print(e)
+        except ValueError as e:
+            showerror("Invalid input", str(e), parent=self.root)
+            return
+
+        self.Func_Results_Display()
 
     def on_change(self):
         self.optionmenu1.config(state="normal" if self.Binary_Check_var.get() else "disabled")
         self.Luminosity_2_entry.config(state="normal" if self.Binary_Check_var.get() else "disabled")
         self.Sep_entry.config(state="normal" if self.Binary_Check_var.get() else "disabled")
         pass
+
+
+    def Func_Results_Display(self):
+        win = tk.Toplevel(self.root)
+        win.title("Results")
+
+        results = [("Luminosity 1", Config.Lm1)]
+        if self.Binary_Check_var.get():
+            results.append(("Luminosity 2", Config.Lm2))
+
+        if self.Binary_Check_var.get() and self.optionmenu1_var.get().startswith("S"):
+            results.extend([
+                ("Star 1 inner optimistic", Config.STypea_InnerBandLib),
+                ("Star 1 inner conservative", Config.STypea_InnerBandTory),
+                ("Star 1 Earthesque", Config.STypea_Earthesque),
+                ("Star 1 outer", Config.STypea_OuterPoint),
+                ("Star 2 inner optimistic", Config.STypeb_InnerBandLib),
+                ("Star 2 inner conservative", Config.STypeb_InnerBandTory),
+                ("Star 2 Earthesque", Config.STypeb_Earthesque),
+                ("Star 2 outer", Config.STypeb_OuterPoint),
+                ("Overlap", Config.Overlap),
+            ])
+        else:
+            if self.Binary_Check_var.get():
+                results.append(("Combined", Config.Combined_Luminosity))
+            results.extend([
+                ("Inner optimistic", Config.InnerBandLib),
+                ("Inner conservative", Config.InnerBandTory),
+                ("Earthesque", Config.Earthesque),
+                ("Outer", Config.OuterPoint),
+            ])
+
+        tk.Label(win, text="Results here:").grid(row=0, column=0)
+        for row, (label, value) in enumerate(results, start=1):
+            tk.Label(win, text=f"{label}: {value}").grid(row=row, column=0)
+
+
 
 
 if __name__ == "__main__":
