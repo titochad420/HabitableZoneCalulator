@@ -21,6 +21,7 @@ class Application:
         root.rowconfigure(6, weight=1)
 
         self.Binary_Check_var = tk.IntVar()
+        self.Save_Check_var = tk.IntVar()
         self.optionmenu1_var = tk.StringVar()
         self.optionmenu1_var.set("S-type (orbits around one star or the other)")
 
@@ -36,7 +37,7 @@ class Application:
         self.Binary_Check = ttkb.Checkbutton(root, text="Is this star system binary", variable=self.Binary_Check_var, command=self.on_change)
         self.Binary_Check.grid(row=2, column=0, columnspan=2, sticky="w", padx=16, pady=(8, 4))
 
-        self.Save_Check = ttkb.Checkbutton(root, text="Save results", variable=tk.IntVar())
+        self.Save_Check = ttkb.Checkbutton(root, text="Save results", variable=self.Save_Check_var)
         self.Save_Check.grid(row=6, column=0, sticky="w", padx=16, pady=(8, 4))
 
         self.optionmenu1 = ttkb.OptionMenu(root, self.optionmenu1_var, "S-type (orbits around one star or the other)", "S-type (orbits around one star or the other)", "P-Type (orbits around the barycenter)")
@@ -70,9 +71,11 @@ class Application:
                 raise ValueError("Second star luminosity must be a non-negative finite number.")
 
             if is_binary and self.optionmenu1_var.get().startswith("P"):
+                system_type = "P"
                 FuncP.Func_PtypeAprox()
                 print(Config.Combined_Luminosity)
             elif is_binary and self.optionmenu1_var.get().startswith("S"):
+                system_type = "S"
                 Config.seperation = float(self.Sep_entry.get())
                 if not math.isfinite(Config.seperation) or Config.seperation < 0:
                     raise ValueError("Separation must be a non-negative finite number.")
@@ -80,14 +83,17 @@ class Application:
                 FuncS.Func_STypeHabClosestapproachSep()
                 print(Config.seperation)
             else:
+                system_type = "single"
                 FuncSol.Func_soltype()
                 print(Config.Lm1)
         except ValueError as e:
             showerror("Invalid input", str(e), parent=self.root)
             return
-        else:
-            if self.Save_Check.var.get():
-                Log.save_results()
+        if self.Save_Check_var.get():
+            try:
+                Log.save_results(system_type)
+            except OSError as e:
+                showerror("Could not save results", str(e), parent=self.root)
 
         self.Func_Results_Display()
 
