@@ -37,3 +37,4 @@ def save_results():
             f.write(f"outer: {C.OuterPoint}\n")
             f.write("\n")
 
+# seperation check is used for distinguishing s and p type systems because in an s-type system seperation matters alot more than in p-type where its more easy to think of it as a combined star with the two lumenosities added up This works alright unless the stars are very far apart (like alpha centauri/nova kirbani in the kss2 mod) but in that case then circumbinary habitability is impossible. Too Bad! use s-type then
