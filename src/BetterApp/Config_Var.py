@@ -18,11 +18,14 @@ STypea_InnerBandTory = None
 STypea_Earthesque = None 
 STypea_OuterPoint = None 
 
+SType_Closestapproach = None
+
 STypeb_InnerBandLib = None
 STypeb_InnerBandTory = None 
 STypeb_Earthesque = None 
 STypeb_OuterPoint = None 
 
+Overlap = None # overlap of habitable zones
 
 
 
