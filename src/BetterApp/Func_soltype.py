@@ -2,7 +2,7 @@ import Config_Var as Config
 import math
 
 
-def Func_soltype(): #this calculates habitable zone for single star
+def Func_soltype(): #this calculates habitable zone for single star code appended from legacy app   
     try:
         Config.InnerBandLib = math.sqrt(Config.Lm1 / 1.50)
         Config.InnerBandTory = math.sqrt(Config.Lm1 / 1.10)
