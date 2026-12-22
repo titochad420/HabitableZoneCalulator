@@ -26,7 +26,7 @@ STypeb_OuterPoint = None
 
 
 
-
+# general config list for easy access think of it as a dictonary of vars
 
 
 Config_Var = []
