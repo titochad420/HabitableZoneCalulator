@@ -7,6 +7,7 @@ import Func_SType as FuncS
 import Func_Ptype as FuncP
 import Func_soltype as FuncSol
 import math
+import Log
 from tkinter.messagebox import showerror
 
 
@@ -81,6 +82,8 @@ class Application:
         except ValueError as e:
             showerror("Invalid input", str(e), parent=self.root)
             return
+        else:
+            Log.save_results()
 
         self.Func_Results_Display()
 
