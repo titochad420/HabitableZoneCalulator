@@ -20,7 +20,7 @@ def save_results():
             f.write(f"Star 2 outer: {C.STypeb_OuterPoint}\n")
             f.write(f"Overlap: {C.Overlap}\n")
             f.write("\n")
-        elif C.seperation is None: #p-type
+        elif C.seperation is None: #p-type check
             f.write("P-type system\n")
             f.write(f"Lm2: {C.Lm2}\n")
             f.write(f"Combined Lumenosty: {C.Combined_Luminosity}\n")
