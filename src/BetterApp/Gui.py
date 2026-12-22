@@ -36,6 +36,9 @@ class Application:
         self.Binary_Check = ttkb.Checkbutton(root, text="Is this star system binary", variable=self.Binary_Check_var, command=self.on_change)
         self.Binary_Check.grid(row=2, column=0, columnspan=2, sticky="w", padx=16, pady=(8, 4))
 
+        self.Save_Check = ttkb.Checkbutton(root, text="Save results", variable=tk.IntVar())
+        self.Save_Check.grid(row=6, column=0, sticky="w", padx=16, pady=(8, 4))
+
         self.optionmenu1 = ttkb.OptionMenu(root, self.optionmenu1_var, "S-type (orbits around one star or the other)", "S-type (orbits around one star or the other)", "P-Type (orbits around the barycenter)")
         self.optionmenu1.grid(row=5, column=0, columnspan=2, sticky="ew", padx=16, pady=(8, 4))
         self.optionmenu1.configure(state="disabled")
@@ -83,7 +86,8 @@ class Application:
             showerror("Invalid input", str(e), parent=self.root)
             return
         else:
-            Log.save_results()
+            if self.Save_Check.var.get():
+                Log.save_results()
 
         self.Func_Results_Display()
 
