@@ -59,3 +59,5 @@ class ResultsDisplayTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+# this code I had copilot help with since I found it too tedious to write manually
